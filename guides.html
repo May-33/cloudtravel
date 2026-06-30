@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>旅游攻略 - 云游天下</title>
+  <meta name="description" content="旅行达人的经验分享，让您的旅程更加精彩">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/guides.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="page-loader" id="pageLoader"></div>
+  
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">&#9992;</div>
+        <span class="logo-text">云游<span>天下</span></span>
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">首页</a>
+        <a href="destinations.html" class="nav-link">景点</a>
+        <a href="guides.html" class="nav-link active">攻略</a>
+        <a href="stats.html" class="nav-link">统计</a>
+        <a href="admin.html" class="nav-link">管理</a>
+        <a href="about.html" class="nav-link">关于</a>
+        <a href="contact.html" class="nav-link">联系</a>
+      </nav>
+      <div class="header-search">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+        <input type="text" placeholder="搜索攻略..." id="headerSearchInput">
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  
+  <div class="overlay" id="overlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-search">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+      <input type="text" placeholder="搜索攻略..." id="mobileSearchInput">
+    </div>
+    <nav>
+      <a href="index.html" class="nav-link">首页</a>
+      <a href="destinations.html" class="nav-link">景点</a>
+      <a href="guides.html" class="nav-link active">攻略</a>
+      <a href="stats.html" class="nav-link">统计</a>
+        <a href="admin.html" class="nav-link">管理</a>
+        <a href="about.html" class="nav-link">关于</a>
+      <a href="contact.html" class="nav-link">联系</a>
+    </nav>
+  </div>
+  
+  <main>
+    <section class="page-hero" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('images/hero/photo-1488646953014-85cb44e25828.jpg');">
+      <div class="container">
+        <h1 class="page-hero-title">旅行攻略</h1>
+        <p class="page-hero-subtitle">旅行达人的经验分享，让您的旅程更加精彩</p>
+      </div>
+    </section>
+    
+    <section class="filter-section">
+      <div class="container">
+        <div class="filter-bar" id="filterBar">
+          <div class="filter-tags" id="filterTags">
+            <button class="filter-tag active" data-tag="all">全部</button>
+            <button class="filter-tag" data-tag="日本">日本</button>
+            <button class="filter-tag" data-tag="自驾">自驾</button>
+            <button class="filter-tag" data-tag="极光">极光</button>
+            <button class="filter-tag" data-tag="国内游">国内游</button>
+            <button class="filter-tag" data-tag="摄影">摄影</button>
+          </div>
+          <div class="filter-search" id="searchResultsContainer"></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="section">
+      <div class="container">
+        <div class="guides-grid" id="guidesGrid"></div>
+      </div>
+    </section>
+  </main>
+  
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">&#9992;</div>
+            <span class="logo-text">云游<span>天下</span></span>
+          </a>
+          <p class="footer-desc">云游天下致力于为旅行爱好者提供最全面的景点信息、最实用的旅行攻略和最贴心的旅行服务。</p>
+        </div>
+        <div class="footer-links">
+          <h4 class="footer-title">快速链接</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="destinations.html">景点大全</a></li>
+            <li><a href="guides.html">旅游攻略</a></li>
+            <li><a href="about.html">关于我们</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4 class="footer-title">联系我们</h4>
+          <ul>
+            <li class="footer-contact-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>北京市朝阳区建国路88号</li>
+            <li class="footer-contact-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>400-888-9999</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p> 云游天下. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+  
+  <button class="back-to-top" id="backToTop" aria-label="回到顶部">&#9650;</button>
+  
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/search.js"></script>
+  <script>
+    var allGuides = [];
+
+    document.addEventListener('DOMContentLoaded', function() {
+      initGuidesPage();
+    });
+
+    function initGuidesPage() {
+      loadGuidesFromAPI().then(function() {
+        renderGuides();
+        initFilterTags();
+
+        var searchQuery = getSearchQuery();
+        if (searchQuery) {
+          document.getElementById('headerSearchInput').value = searchQuery;
+          if (document.getElementById('mobileSearchInput')) {
+            document.getElementById('mobileSearchInput').value = searchQuery;
+          }
+          renderGuides(searchQuery);
+        }
+      });
+    }
+
+    function loadGuidesFromAPI() {
+      return API.guides.list(1, 50).then(function(res) {
+        if (res.success) {
+          allGuides = res.data || [];
+        }
+        return res;
+      });
+    }
+
+    function renderGuides(query) {
+      var container = document.getElementById('guidesGrid');
+      var resultsContainer = document.getElementById('searchResultsContainer');
+      var activeTag = document.querySelector('.filter-tag.active')?.dataset.tag || 'all';
+
+      var filtered = filterGuides(allGuides, query, activeTag);
+
+      if (query && resultsContainer) {
+        renderSearchResults(resultsContainer, query, filtered.length);
+      } else if (resultsContainer) {
+        resultsContainer.innerHTML = '';
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML =
+          '<div class="no-results">' +
+            '<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path><path d="M8 8l6 6"></path><path d="M14 8l-6 6"></path></svg>' +
+            '<h3>没有找到相关攻略</h3>' +
+            '<p>试试其他关键词或标签</p>' +
+          '</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(function(guide) {
+        return '<div class="guide-card" onclick="window.location.href=\'guide-detail.html?id=' + guide.id + '\'">' +
+          '<div class="guide-card-image">' +
+            '<img src="' + (guide.image || 'images/guides/default.jpg') + '" alt="' + escapeHtml(guide.title) + '" loading="lazy">' +
+          '</div>' +
+          '<div class="guide-card-body">' +
+            '<div class="guide-card-tags">' +
+              (guide.tags || []).map(function(tag) { return '<span class="badge badge-primary">' + escapeHtml(tag) + '</span>'; }).join('') +
+            '</div>' +
+            '<h3 class="guide-card-title">' + escapeHtml(guide.title) + '</h3>' +
+            '<p class="guide-card-excerpt">' + escapeHtml(guide.excerpt || '') + '</p>' +
+            '<div class="guide-card-footer">' +
+              '<div class="guide-card-author">' +
+                '<img src="' + (guide.authorAvatar || 'images/avatars/default.jpg') + '" alt="' + escapeHtml(guide.author || '') + '">' +
+                '<span>' + escapeHtml(guide.author || '匿名') + '</span>' +
+              '</div>' +
+              '<div class="guide-card-stats">' +
+                '<span>' +
+                  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>' +
+                  ' ' + formatNumber(guide.views || 0) +
+                '</span>' +
+                '<span>' +
+                  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>' +
+                  ' ' + formatNumber(guide.likes || 0) +
+                '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function filterGuides(guides, query, tag) {
+      return guides.filter(function(g) {
+        var matchTag = tag === 'all' || (g.tags && g.tags.indexOf(tag) !== -1);
+        var matchQuery = !query ||
+          (g.title && g.title.toLowerCase().indexOf(query.toLowerCase()) !== -1) ||
+          (g.excerpt && g.excerpt.toLowerCase().indexOf(query.toLowerCase()) !== -1) ||
+          (g.author && g.author.toLowerCase().indexOf(query.toLowerCase()) !== -1);
+        return matchTag && matchQuery;
+      });
+    }
+
+    function getSearchQuery() {
+      var params = new URLSearchParams(window.location.search);
+      return params.get('search') || '';
+    }
+
+    function renderSearchResults(container, query, count) {
+      if (!container) return;
+      container.innerHTML = '<div class="search-results-info">搜索 "' + escapeHtml(query) + '" 共找到 ' + count + ' 篇攻略</div>';
+    }
+
+    function initFilterTags() {
+      var tags = document.querySelectorAll('.filter-tag');
+      tags.forEach(function(tag) {
+        tag.addEventListener('click', function() {
+          tags.forEach(function(t) { t.classList.remove('active'); });
+          this.classList.add('active');
+          var query = document.getElementById('headerSearchInput').value.trim();
+          renderGuides(query);
+        });
+      });
+    }
+
+    function formatNumber(num) {
+      if (num >= 10000) return (num / 10000).toFixed(1) + '万';
+      if (num >= 1000) return (num / 1000).toFixed(1) + 'k';
+      return num.toString();
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      var div = document.createElement('div');
+      div.appendChild(document.createTextNode(str));
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>

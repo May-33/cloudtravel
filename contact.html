@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>联系我们 - 云游天下</title>
+  <meta name="description" content="联系云游天下，我们期待您的反馈与建议">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="page-loader" id="pageLoader"></div>
+  
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">&#9992;</div>
+        <span class="logo-text">云游<span>天下</span></span>
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">首页</a>
+        <a href="destinations.html" class="nav-link">景点</a>
+        <a href="guides.html" class="nav-link">攻略</a>
+        <a href="stats.html" class="nav-link">统计</a>
+        <a href="admin.html" class="nav-link">管理</a>
+        <a href="about.html" class="nav-link">关于</a>
+        <a href="contact.html" class="nav-link active">联系</a>
+      </nav>
+      <div class="header-search">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+        <input type="text" placeholder="搜索..." id="headerSearchInput">
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  
+  <div class="overlay" id="overlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-search">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+      <input type="text" placeholder="搜索..." id="mobileSearchInput">
+    </div>
+    <nav>
+      <a href="index.html" class="nav-link">首页</a>
+      <a href="destinations.html" class="nav-link">景点</a>
+      <a href="guides.html" class="nav-link">攻略</a>
+      <a href="stats.html" class="nav-link">统计</a>
+        <a href="admin.html" class="nav-link">管理</a>
+        <a href="about.html" class="nav-link">关于</a>
+      <a href="contact.html" class="nav-link active">联系</a>
+    </nav>
+  </div>
+  
+  <main>
+    <section class="page-hero" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('images/hero/photo-1423666639041-f56000c27a9a.jpg');">
+      <div class="container">
+        <h1 class="page-hero-title">联系我们</h1>
+        <p class="page-hero-subtitle">有任何问题或建议？我们期待您的来信</p>
+      </div>
+    </section>
+    
+    <section class="section">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <h2>联系方式</h2>
+            <p>无论是旅行咨询、商务合作还是反馈建议，我们都很乐意听取您的声音。</p>
+            
+            <div class="contact-info-list">
+              <div class="contact-info-item">
+                <div class="contact-info-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                </div>
+                <div class="contact-info-text">
+                  <h3>公司地址</h3>
+                  <p>北京市朝阳区建国路88号SOHO现代城A座2001</p>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <div class="contact-info-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                </div>
+                <div class="contact-info-text">
+                  <h3>客服热线</h3>
+                  <p>400-888-9999（工作日 9:00-18:00）</p>
+                </div>
+              </div>
+              <div class="contact-info-item">
+                <div class="contact-info-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                </div>
+                <div class="contact-info-text">
+                  <h3>电子邮箱</h3>
+                  <p>contact@yunyou.com<br>business@yunyou.com（商务合作）</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="contact-social">
+              <h3>关注我们</h3>
+              <div class="social-links">
+                <a href="#" class="social-link" aria-label="微信">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                </a>
+                <a href="#" class="social-link" aria-label="微博">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M8 12h8"></path><path d="M12 8v8"></path></svg>
+                </a>
+                <a href="#" class="social-link" aria-label="抖音">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                </a>
+                <a href="#" class="social-link" aria-label="小红书">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="contact-form-wrapper">
+            <h2>发送消息</h2>
+            <form class="contact-form" id="contactForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="name">您的姓名</label>
+                  <input type="text" id="name" name="name" placeholder="请输入姓名" required>
+                </div>
+                <div class="form-group">
+                  <label for="email">电子邮箱</label>
+                  <input type="email" id="email" name="email" placeholder="请输入邮箱" required>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="subject">主题</label>
+                <select id="subject" name="subject" required>
+                  <option value="">请选择</option>
+                  <option value="consult">旅行咨询</option>
+                  <option value="feedback">意见反馈</option>
+                  <option value="business">商务合作</option>
+                  <option value="other">其他</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="message">留言内容</label>
+                <textarea id="message" name="message" rows="5" placeholder="请输入您的留言..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-submit">发送消息</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="section map-section">
+      <div class="container">
+        <div class="map-placeholder">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M21 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          <p>北京市朝阳区建国路88号</p>
+          <span>SOHO现代城A座2001</span>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">&#9992;</div>
+            <span class="logo-text">云游<span>天下</span></span>
+          </a>
+          <p class="footer-desc">云游天下致力于为旅行爱好者提供最全面的景点信息、最实用的旅行攻略和最贴心的旅行服务。</p>
+        </div>
+        <div class="footer-links">
+          <h4 class="footer-title">快速链接</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="destinations.html">景点大全</a></li>
+            <li><a href="guides.html">旅游攻略</a></li>
+            <li><a href="about.html">关于我们</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4 class="footer-title">联系我们</h4>
+          <ul>
+            <li class="footer-contact-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>北京市朝阳区建国路88号</li>
+            <li class="footer-contact-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>400-888-9999</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p> 云游天下. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+  
+  <button class="back-to-top" id="backToTop" aria-label="回到顶部">&#9650;</button>
+  
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/form-validator.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var form = document.getElementById('contactForm');
+      if (!form) return;
+
+      // 为每个输入框绑定实时清除错误
+      ['name', 'email', 'subject', 'message'].forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('input', function() {
+            el.classList.remove('error');
+            var err = el.parentNode.querySelector('.form-error');
+            if (err) err.textContent = '';
+          });
+          el.addEventListener('change', function() {
+            el.classList.remove('error');
+            var err = el.parentNode.querySelector('.form-error');
+            if (err) err.textContent = '';
+          });
+        }
+      });
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var valid = true;
+
+        // 清除之前的错误
+        form.querySelectorAll('.form-error').forEach(function(el) { el.textContent = ''; });
+        form.querySelectorAll('.error').forEach(function(el) { el.classList.remove('error'); });
+
+        // 验证姓名
+        var name = document.getElementById('name');
+        if (!name.value.trim()) {
+          showFieldError(name, '请输入您的姓名');
+          valid = false;
+        } else if (name.value.trim().length < 2) {
+          showFieldError(name, '姓名至少2个字符');
+          valid = false;
+        }
+
+        // 验证邮箱
+        var email = document.getElementById('email');
+        if (!email.value.trim()) {
+          showFieldError(email, '请输入邮箱地址');
+          valid = false;
+        } else if (!FormValidator.isEmail(email.value)) {
+          showFieldError(email, '邮箱格式不正确');
+          valid = false;
+        }
+
+        // 验证主题
+        var subject = document.getElementById('subject');
+        if (!subject.value) {
+          showFieldError(subject, '请选择咨询主题');
+          valid = false;
+        }
+
+        // 验证留言
+        var message = document.getElementById('message');
+        if (!message.value.trim()) {
+          showFieldError(message, '请输入留言内容');
+          valid = false;
+        } else if (message.value.trim().length < 10) {
+          showFieldError(message, '留言内容至少10个字');
+          valid = false;
+        } else if (message.value.trim().length > 500) {
+          showFieldError(message, '留言内容不能超过500字');
+          valid = false;
+        }
+
+        if (!valid) return;
+
+        // 提交到后端API
+        var submitBtn = form.querySelector('.btn-submit');
+        submitBtn.disabled = true;
+        submitBtn.textContent = '发送中...';
+
+        API.contact(
+          name.value.trim(),
+          email.value.trim(),
+          subject.value,
+          message.value.trim()
+        ).then(function(res) {
+          if (res.success) {
+            alert(res.message);
+            form.reset();
+          } else {
+            alert(res.message || '提交失败');
+          }
+          submitBtn.disabled = false;
+          submitBtn.textContent = '发送留言';
+        });
+          form.reset();
+          submitBtn.disabled = false;
+          submitBtn.textContent = '发送消息';
+        }, 500);
+      });
+
+      // 辅助函数：显示字段错误
+      function showFieldError(input, message) {
+        input.classList.add('error');
+        var formGroup = input.closest('.form-group') || input.parentNode;
+        var errorEl = formGroup.querySelector('.form-error');
+        if (!errorEl) {
+          errorEl = document.createElement('span');
+          errorEl.className = 'form-error';
+          formGroup.appendChild(errorEl);
+        }
+        errorEl.textContent = message;
+      }
+    });
+  </script>
+</body>
+</html>

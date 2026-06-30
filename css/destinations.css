@@ -1,0 +1,521 @@
+/* ==================== 景点页样式 ==================== */
+
+/* 页面头部 */
+.page-hero {
+  position: relative;
+  height: 50vh;
+  min-height: 350px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  margin-top: 4.5rem;
+}
+
+.page-hero-title {
+  font-size: var(--font-size-4xl);
+  font-weight: 700;
+  margin-bottom: var(--space-4);
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.page-hero-subtitle {
+  font-size: var(--font-size-lg);
+  opacity: 0.9;
+}
+
+/* 筛选区 */
+.filter-section {
+  padding: var(--space-6) 0;
+  background: white;
+  border-bottom: 1px solid var(--border-light);
+  position: sticky;
+  top: 4.5rem;
+  z-index: 100;
+}
+
+.filter-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.filter-tags {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.filter-tag {
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--text-light);
+  background: var(--bg-light);
+  border: 1px solid var(--border);
+  transition: all var(--transition-base);
+  cursor: pointer;
+}
+
+.filter-tag:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.filter-tag.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* 搜索结果显示 */
+.search-results-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: var(--font-size-sm);
+  color: var(--text-light);
+}
+
+.search-results-info strong {
+  color: var(--primary);
+}
+
+.clear-search-btn {
+  padding: var(--space-1) var(--space-3);
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  transition: all var(--transition-base);
+}
+
+.clear-search-btn:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* 景点列表 */
+.destinations-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+}
+
+/* 卡片标签 */
+.destination-card-tags {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+}
+
+.destination-card-tags .badge {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+}
+
+/* 无结果 */
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: var(--space-16) 0;
+  color: var(--text-light);
+}
+
+.no-results svg {
+  margin-bottom: var(--space-4);
+  opacity: 0.5;
+}
+
+.no-results h3 {
+  font-size: var(--font-size-xl);
+  color: var(--text-dark);
+  margin-bottom: var(--space-2);
+}
+
+/* 加载更多 */
+.load-more {
+  text-align: center;
+  margin-top: var(--space-10);
+}
+
+.loading-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ==================== 景点详情页 ==================== */
+
+.destination-hero {
+  height: 60vh;
+  min-height: 400px;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  margin-top: 4.5rem;
+  position: relative;
+}
+
+.destination-hero-content {
+  padding: var(--space-12) 0 var(--space-8);
+  color: white;
+  max-width: 700px;
+}
+
+.destination-hero-content .badge {
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-sm);
+  padding: var(--space-2) var(--space-4);
+}
+
+.destination-hero-title {
+  font-size: var(--font-size-4xl);
+  font-weight: 700;
+  margin-bottom: var(--space-4);
+  line-height: 1.2;
+}
+
+.destination-hero-meta {
+  display: flex;
+  gap: var(--space-6);
+  font-size: var(--font-size-sm);
+  opacity: 0.9;
+}
+
+.destination-hero-meta span {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.destination-hero-meta svg {
+  opacity: 0.8;
+}
+
+/* 详情内容网格 */
+.destination-content-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-8);
+  padding: var(--space-10) 0;
+}
+
+/* 图片画廊 */
+.destination-gallery {
+  margin-bottom: var(--space-8);
+}
+
+.gallery-main {
+  height: 450px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: var(--space-4);
+}
+
+.gallery-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.gallery-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-3);
+}
+
+.gallery-thumbs img {
+  height: 100px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  border: 2px solid transparent;
+}
+
+.gallery-thumbs img:hover {
+  opacity: 0.8;
+}
+
+.gallery-thumbs img.active {
+  border-color: var(--primary);
+  opacity: 1;
+}
+
+/* 信息块 */
+.destination-info-block {
+  margin-bottom: var(--space-8);
+}
+
+.destination-info-block h2 {
+  font-size: var(--font-size-2xl);
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 2px solid var(--primary);
+  display: inline-block;
+}
+
+.destination-info-block p {
+  color: var(--text);
+  line-height: 1.8;
+  margin-bottom: var(--space-4);
+}
+
+/* 亮点列表 */
+.highlights-list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.highlights-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--bg-light);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-base);
+}
+
+.highlights-list li:hover {
+  background: var(--primary-light);
+}
+
+.highlights-list li svg {
+  color: var(--primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.highlights-list li span {
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+/* 贴士框 */
+.tips-box {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background: var(--accent-light);
+  border-radius: var(--radius-lg);
+  border-left: 4px solid var(--accent);
+}
+
+.tips-box svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.tips-box p {
+  margin: 0;
+  color: var(--text);
+  line-height: 1.8;
+}
+
+/* 侧边栏 */
+.destination-sidebar {
+  position: sticky;
+  top: 6rem;
+  height: fit-content;
+}
+
+.sidebar-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-md);
+  margin-bottom: var(--space-6);
+}
+
+.sidebar-card h3 {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border-light);
+  gap: var(--space-4);
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--text-light);
+  flex-shrink: 0;
+}
+
+.info-label svg {
+  color: var(--primary);
+}
+
+.info-value {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--text-dark);
+  text-align: right;
+}
+
+.info-value.price {
+  color: var(--danger);
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+}
+
+/* 相关攻略 */
+.related-guides {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.related-guide-item {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  transition: background var(--transition-base);
+}
+
+.related-guide-item:hover {
+  background: var(--bg-light);
+}
+
+.related-guide-item img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.related-guide-info h4 {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: var(--text-dark);
+  line-height: 1.4;
+  margin-bottom: var(--space-1);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.related-guide-info span {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+.no-guides {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+  text-align: center;
+  padding: var(--space-4) 0;
+}
+
+/* 相关推荐区 */
+.related-section {
+  background: var(--bg-light);
+  padding: var(--space-16) 0;
+}
+
+.related-section .destinations-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* ==================== 分页控件 ==================== */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: var(--space-10);
+  flex-wrap: wrap;
+}
+
+.page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 0.75rem;
+  font-size: var(--font-size-sm);
+  font-family: var(--font-family);
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  white-space: nowrap;
+}
+
+.page-btn:hover:not(.disabled):not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+.page-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+  font-weight: 600;
+}
+
+.page-btn.disabled,
+.page-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.page-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.25rem;
+  color: var(--text-muted);
+}
+
+.page-info {
+  font-size: var(--font-size-sm);
+  color: var(--text-light);
+  margin-left: var(--space-2);
+}

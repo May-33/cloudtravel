@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="注册云游天下，开始记录你的旅行故事">
+  <title>用户注册 - 云游天下</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <!-- 页面加载进度条 -->
+  <div class="page-loader" id="pageLoader"></div>
+
+  <!-- 头部导航 -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+        <span>云游天下</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">首页</a>
+        <a href="destinations.html" class="nav-link">景点</a>
+        <a href="guides.html" class="nav-link">攻略</a>
+        <a href="stats.html" class="nav-link">统计</a>
+        <a href="admin.html" class="nav-link">管理</a>
+        <a href="about.html" class="nav-link">关于</a>
+        <a href="contact.html" class="nav-link">联系</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="nav-search-box">
+          <input type="text" placeholder="搜索目的地..." id="navSearchInput" class="nav-search-input">
+          <button class="nav-search-btn" aria-label="搜索">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg>
+          </button>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 移动端菜单 -->
+  <div class="mobile-menu" id="mobileMenu">
+    <nav class="mobile-nav">
+      <a href="index.html" class="nav-link">首页</a>
+      <a href="destinations.html" class="nav-link">景点</a>
+      <a href="guides.html" class="nav-link">攻略</a>
+      <a href="stats.html" class="nav-link">统计</a>
+        <a href="admin.html" class="nav-link">管理</a>
+        <a href="about.html" class="nav-link">关于</a>
+      <a href="contact.html" class="nav-link">联系</a>
+      <a href="login.html" class="nav-link">登录</a>
+      <a href="register.html" class="nav-link">注册</a>
+    </nav>
+  </div>
+  <div class="overlay" id="overlay"></div>
+
+  <!-- 注册区域 -->
+  <main class="auth-page">
+    <div class="container">
+      <div class="auth-card">
+        <div class="auth-header">
+          <h1>加入云游天下</h1>
+          <p>注册账户，开启你的旅行探索之旅</p>
+        </div>
+
+        <!-- 注册表单 -->
+        <form id="registerForm" class="auth-form" novalidate>
+          <div class="form-group">
+            <label for="regUsername" class="form-label">用户名 <span class="required">*</span></label>
+            <input type="text" id="regUsername" name="username" class="form-input"
+                   placeholder="3-20个字符，中文/字母/数字/下划线" required>
+            <span class="form-hint">3-20个字符，可包含中文、字母、数字和下划线</span>
+            <span class="form-error" id="regUsernameError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="regEmail" class="form-label">邮箱 <span class="required">*</span></label>
+            <input type="email" id="regEmail" name="email" class="form-input"
+                   placeholder="请输入有效邮箱地址" required>
+            <span class="form-error" id="regEmailError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="regPassword" class="form-label">密码 <span class="required">*</span></label>
+            <div class="password-wrapper">
+              <input type="password" id="regPassword" name="password" class="form-input"
+                     placeholder="至少6位，需含字母和数字" required>
+              <button type="button" class="password-toggle" id="regPasswordToggle" aria-label="显示密码">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </button>
+            </div>
+            <!-- 密码强度指示器 -->
+            <div class="password-strength" id="passwordStrength">
+              <div class="strength-bar">
+                <span class="strength-segment"></span>
+                <span class="strength-segment"></span>
+                <span class="strength-segment"></span>
+                <span class="strength-segment"></span>
+              </div>
+              <span class="strength-text" id="strengthText">密码强度</span>
+            </div>
+            <span class="form-error" id="regPasswordError"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="regConfirmPassword" class="form-label">确认密码 <span class="required">*</span></label>
+            <div class="password-wrapper">
+              <input type="password" id="regConfirmPassword" name="confirmPassword" class="form-input"
+                     placeholder="请再次输入密码" required>
+              <button type="button" class="password-toggle" id="regConfirmPasswordToggle" aria-label="显示密码">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </button>
+            </div>
+            <span class="form-error" id="regConfirmPasswordError"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-checkbox">
+              <input type="checkbox" id="agreeTerms" required>
+              <span>我已阅读并同意 <a href="#" class="form-link" id="showTerms">用户协议</a> 和 <a href="#" class="form-link" id="showPrivacy">隐私政策</a></span>
+            </label>
+            <span class="form-error" id="agreeTermsError"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="registerSubmitBtn">注 册</button>
+
+          <div class="auth-footer">
+            已有账户？<a href="login.html" class="form-link">立即登录</a>
+          </div>
+        </form>
+
+        <!-- 返回首页 -->
+        <div class="auth-back">
+          <a href="index.html">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>
+            返回首页
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 回到顶部 -->
+  <button class="back-to-top" id="backToTop" aria-label="回到顶部">&#9650;</button>
+
+  <!-- 脚本 -->
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var form = document.getElementById('registerForm');
+      var usernameInput = document.getElementById('regUsername');
+      var emailInput = document.getElementById('regEmail');
+      var passwordInput = document.getElementById('regPassword');
+      var confirmPasswordInput = document.getElementById('regConfirmPassword');
+      var agreeTerms = document.getElementById('agreeTerms');
+      var submitBtn = document.getElementById('registerSubmitBtn');
+
+      // 密码显示/隐藏切换（两个密码框）
+      ['regPasswordToggle', 'regConfirmPasswordToggle'].forEach(function (id) {
+        document.getElementById(id).addEventListener('click', function () {
+          var target = id === 'regPasswordToggle' ? passwordInput : confirmPasswordInput;
+          if (target.type === 'password') {
+            target.type = 'text';
+            this.classList.add('active');
+          } else {
+            target.type = 'password';
+            this.classList.remove('active');
+          }
+        });
+      });
+
+      // 实时验证：用户名
+      usernameInput.addEventListener('blur', function () {
+        validateUsername();
+      });
+      usernameInput.addEventListener('input', function () {
+        clearError('regUsernameError', usernameInput);
+      });
+
+      // 实时验证：邮箱
+      emailInput.addEventListener('blur', function () {
+        validateEmail();
+      });
+      emailInput.addEventListener('input', function () {
+        clearError('regEmailError', emailInput);
+      });
+
+      // 实时验证：密码 + 强度检测
+      passwordInput.addEventListener('input', function () {
+        clearError('regPasswordError', passwordInput);
+        updatePasswordStrength();
+      });
+
+      // 实时验证：确认密码
+      confirmPasswordInput.addEventListener('input', function () {
+        clearError('regConfirmPasswordError', confirmPasswordInput);
+        if (confirmPasswordInput.value && confirmPasswordInput.value !== passwordInput.value) {
+          showError('regConfirmPasswordError', confirmPasswordInput, '两次输入的密码不一致');
+        }
+      });
+
+      // 协议链接
+      document.getElementById('showTerms').addEventListener('click', function (e) {
+        e.preventDefault();
+        alert('用户协议：\n\n本网站为学习项目，用户注册信息仅存储在本地浏览器中。请勿使用真实密码。我们承诺不会收集或传播您的个人信息。');
+      });
+      document.getElementById('showPrivacy').addEventListener('click', function (e) {
+        e.preventDefault();
+        alert('隐私政策：\n\n本项目为课程作业演示，所有用户数据存储在浏览器localStorage中，不会上传至服务器。清除浏览器数据即可删除所有信息。');
+      });
+
+      // 表单提交
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var isValid = true;
+
+        // 验证所有字段
+        if (!validateUsername()) isValid = false;
+        if (!validateEmail()) isValid = false;
+        if (!validatePassword()) isValid = false;
+        if (!validateConfirmPassword()) isValid = false;
+
+        // 验证协议
+        if (!agreeTerms.checked) {
+          showError('agreeTermsError', null, '请阅读并同意用户协议');
+          isValid = false;
+        } else {
+          clearError('agreeTermsError', null);
+        }
+
+        if (!isValid) return;
+
+        // 提交注册（调用后端API）
+        submitBtn.disabled = true;
+        submitBtn.textContent = '注册中...';
+
+        Auth.register(
+          usernameInput.value.trim(),
+          emailInput.value.trim(),
+          passwordInput.value
+        ).then(function (result) {
+          if (result.success) {
+            alert(result.message);
+            window.location.href = 'index.html';
+          } else {
+            submitBtn.disabled = false;
+            submitBtn.textContent = '注 册';
+            // 根据错误信息判断显示在哪个字段
+            if (result.message.includes('邮箱')) {
+              showError('regEmailError', emailInput, result.message);
+            } else if (result.message.includes('用户名')) {
+              showError('regUsernameError', usernameInput, result.message);
+            } else if (result.message.includes('密码')) {
+              showError('regPasswordError', passwordInput, result.message);
+            } else {
+              alert(result.message);
+            }
+          }
+        }, 500);
+      });
+
+      // ========== 验证函数 ==========
+
+      function validateUsername() {
+        var val = usernameInput.value.trim();
+        if (!val) {
+          showError('regUsernameError', usernameInput, '请输入用户名');
+          return false;
+        }
+        if (val.length < 3 || val.length > 20) {
+          showError('regUsernameError', usernameInput, '用户名长度需为3-20个字符');
+          return false;
+        }
+        if (!/^[\u4e00-\u9fa5a-zA-Z0-9_]+$/.test(val)) {
+          showError('regUsernameError', usernameInput, '用户名只能包含中文、字母、数字和下划线');
+          return false;
+        }
+        clearError('regUsernameError', usernameInput);
+        return true;
+      }
+
+      function validateEmail() {
+        var val = emailInput.value.trim();
+        if (!val) {
+          showError('regEmailError', emailInput, '请输入邮箱地址');
+          return false;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+          showError('regEmailError', emailInput, '邮箱格式不正确');
+          return false;
+        }
+        clearError('regEmailError', emailInput);
+        return true;
+      }
+
+      function validatePassword() {
+        var val = passwordInput.value;
+        if (!val) {
+          showError('regPasswordError', passwordInput, '请输入密码');
+          return false;
+        }
+        if (val.length < 6) {
+          showError('regPasswordError', passwordInput, '密码长度至少6位');
+          return false;
+        }
+        if (!/(?=.*[a-zA-Z])(?=.*\d)/.test(val)) {
+          showError('regPasswordError', passwordInput, '密码需同时包含字母和数字');
+          return false;
+        }
+        clearError('regPasswordError', passwordInput);
+        return true;
+      }
+
+      function validateConfirmPassword() {
+        var val = confirmPasswordInput.value;
+        if (!val) {
+          showError('regConfirmPasswordError', confirmPasswordInput, '请再次输入密码');
+          return false;
+        }
+        if (val !== passwordInput.value) {
+          showError('regConfirmPasswordError', confirmPasswordInput, '两次输入的密码不一致');
+          return false;
+        }
+        clearError('regConfirmPasswordError', confirmPasswordInput);
+        return true;
+      }
+
+      // 密码强度检测
+      function updatePasswordStrength() {
+        var val = passwordInput.value;
+        var strength = 0;
+        var strengthText = document.getElementById('strengthText');
+        var segments = document.querySelectorAll('.strength-segment');
+
+        if (val.length >= 6) strength++;
+        if (val.length >= 10) strength++;
+        if (/[a-z]/.test(val) && /[A-Z]/.test(val)) strength++;
+        if (/\d/.test(val) && /[a-zA-Z]/.test(val)) strength++;
+        if (/[^a-zA-Z0-9]/.test(val)) strength++;
+
+        // 重置
+        segments.forEach(function (s) {
+          s.className = 'strength-segment';
+        });
+
+        if (val.length === 0) {
+          strengthText.textContent = '密码强度';
+          strengthText.style.color = '';
+          return;
+        }
+
+        // 设置强度等级
+        var level = Math.min(strength, 4);
+        var labels = ['', '弱', '中', '强', '非常强'];
+        var colors = ['', '#ef4444', '#f59e0b', '#10b981', '#10b981'];
+
+        for (var i = 0; i < level; i++) {
+          segments[i].classList.add('active-' + level);
+        }
+        strengthText.textContent = labels[level];
+        strengthText.style.color = colors[level];
+      }
+
+      // 辅助函数
+      function showError(errorId, input, message) {
+        var el = document.getElementById(errorId);
+        if (el) el.textContent = message;
+        if (input) input.classList.add('error');
+      }
+
+      function clearError(errorId, input) {
+        var el = document.getElementById(errorId);
+        if (el) el.textContent = '';
+        if (input) input.classList.remove('error');
+      }
+    });
+  </script>
+</body>
+</html>

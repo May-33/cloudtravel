@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理后台 - 云游天下</title>
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <!-- 页面加载动画 -->
+  <div class="page-loader" id="pageLoader"></div>
+
+  <!-- 头部导航 -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">云游天下</a>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">首页</a>
+        <a href="destinations.html" class="nav-link">景点</a>
+        <a href="guides.html" class="nav-link">攻略</a>
+        <a href="stats.html" class="nav-link">统计</a>
+      </nav>
+      <div class="header-search">
+        <input type="text" id="headerSearchInput" placeholder="搜索景点或攻略...">
+        <button id="headerSearchBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+        </button>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- 移动端菜单 -->
+  <div class="mobile-menu" id="mobileMenu">
+    <nav>
+      <a href="index.html">首页</a>
+      <a href="destinations.html">景点</a>
+      <a href="guides.html">攻略</a>
+      <a href="stats.html">统计</a>
+    </nav>
+  </div>
+  <div class="overlay" id="overlay"></div>
+
+  <!-- 主内容 -->
+  <main class="admin-main">
+    <div class="admin-header">
+      <h1>管理后台</h1>
+      <p>景点、攻略、评论、用户管理</p>
+    </div>
+
+    <!-- 选项卡导航 -->
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="destinations">景点管理</button>
+      <button class="admin-tab" data-tab="guides">攻略管理</button>
+      <button class="admin-tab" data-tab="reviews">评论管理</button>
+      <button class="admin-tab" data-tab="users">用户管理</button>
+    </div>
+
+    <!-- 景点管理面板 -->
+    <div class="admin-panel active" id="panel-destinations">
+      <div class="admin-panel-header">
+        <h2>景点列表</h2>
+        <button class="btn btn-primary" id="addDestBtn">+ 添加景点</button>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table" id="destTable">
+          <thead><tr><th>ID</th><th>名称</th><th>位置</th><th>分类</th><th>评分</th><th>价格</th><th>操作</th></tr></thead>
+          <tbody id="destTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 攻略管理面板 -->
+    <div class="admin-panel" id="panel-guides">
+      <div class="admin-panel-header">
+        <h2>攻略列表</h2>
+        <button class="btn btn-primary" id="addGuideBtn">+ 添加攻略</button>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table" id="guideTable">
+          <thead><tr><th>ID</th><th>标题</th><th>作者</th><th>阅读</th><th>点赞</th><th>操作</th></tr></thead>
+          <tbody id="guideTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 评论管理面板 -->
+    <div class="admin-panel" id="panel-reviews">
+      <div class="admin-panel-header">
+        <h2>评论列表</h2>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table" id="reviewTable">
+          <thead><tr><th>ID</th><th>景点</th><th>用户</th><th>评分</th><th>内容</th><th>操作</th></tr></thead>
+          <tbody id="reviewTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 用户管理面板 -->
+    <div class="admin-panel" id="panel-users">
+      <div class="admin-panel-header">
+        <h2>用户列表</h2>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table" id="userTable">
+          <thead><tr><th>ID</th><th>用户名</th><th>邮箱</th><th>角色</th><th>注册时间</th><th>操作</th></tr></thead>
+          <tbody id="userTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 景点编辑弹窗 -->
+    <div class="modal-overlay" id="destModal">
+      <div class="modal">
+        <div class="modal-header"><h3 id="destModalTitle">添加景点</h3><button class="modal-close" id="destModalClose">&times;</button></div>
+        <div class="modal-body">
+          <form id="destForm">
+            <div class="form-row"><div class="form-group"><label>名称</label><input type="text" id="destName" required></div><div class="form-group"><label>位置</label><input type="text" id="destLocation" required></div></div>
+            <div class="form-row"><div class="form-group"><label>国家</label><input type="text" id="destCountry"></div><div class="form-group"><label>分类</label><select id="destCategory"><option value="history">历史人文</option><option value="nature">自然风光</option><option value="city">城市地标</option><option value="island">海岛度假</option><option value="adventure">探险体验</option></select></div></div>
+            <div class="form-group"><label>简介</label><textarea id="destDesc" rows="3" required></textarea></div>
+            <div class="form-row"><div class="form-group"><label>封面图</label><input type="text" id="destImage" placeholder="images/destinations/xxx.jpg"></div><div class="form-group"><label>门票价格</label><input type="number" id="destPrice" value="0"></div></div>
+            <div class="form-row"><div class="form-group"><label>评分</label><input type="number" id="destRating" value="5.0" step="0.1" min="1" max="5"></div><div class="form-group"><label>角标</label><input type="text" id="destBadge"></div></div>
+            <div class="form-row"><div class="form-group"><label>开放时间</label><input type="text" id="destOpenTime"></div><div class="form-group"><label>最佳时间</label><input type="text" id="destBestTime"></div></div>
+            <div class="form-row"><div class="form-group"><label>建议时长</label><input type="text" id="destDuration"></div><div class="form-group"><label>地址</label><input type="text" id="destAddress"></div></div>
+            <div class="form-group"><label>旅行贴士</label><textarea id="destTips" rows="2"></textarea></div>
+            <div class="form-group"><label>标签（逗号分隔）</label><input type="text" id="destTags" placeholder="历史,文化遗产"></div>
+            <div class="form-group"><label>图库URL（逗号分隔）</label><textarea id="destGallery" rows="2"></textarea></div>
+            <div class="form-group"><label>亮点推荐（逗号分隔）</label><textarea id="destHighlights" rows="2"></textarea></div>
+            <input type="hidden" id="destEditId">
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" id="destModalCancel">取消</button>
+          <button class="btn btn-primary" id="destFormSubmit">保存</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 攻略编辑弹窗 -->
+    <div class="modal-overlay" id="guideModal">
+      <div class="modal">
+        <div class="modal-header"><h3 id="guideModalTitle">添加攻略</h3><button class="modal-close" id="guideModalClose">&times;</button></div>
+        <div class="modal-body">
+          <form id="guideForm">
+            <div class="form-group"><label>标题</label><input type="text" id="guideTitle" required></div>
+            <div class="form-group"><label>摘要</label><textarea id="guideExcerpt" rows="2" required></textarea></div>
+            <div class="form-group"><label>正文（HTML格式）</label><textarea id="guideContent" rows="6" required></textarea></div>
+            <div class="form-row"><div class="form-group"><label>封面图</label><input type="text" id="guideCoverImage"></div><div class="form-group"><label>作者名</label><input type="text" id="guideAuthorName"></div></div>
+            <div class="form-group"><label>标签（逗号分隔）</label><input type="text" id="guideTags" placeholder="日本,赏枫"></div>
+            <input type="hidden" id="guideEditId">
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" id="guideModalCancel">取消</button>
+          <button class="btn btn-primary" id="guideFormSubmit">保存</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 底部 -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-bottom">
+        <p>云游天下 &copy; 2026 | 管理后台</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 脚本 -->
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

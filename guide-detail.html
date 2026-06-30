@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>攻略详情 - 云游天下</title>
+  <meta name="description" content="详细旅行攻略，实用行程规划">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/guides.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="page-loader" id="pageLoader"></div>
+  
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">&#9992;</div>
+        <span class="logo-text">云游<span>天下</span></span>
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">首页</a>
+        <a href="destinations.html" class="nav-link">景点</a>
+        <a href="guides.html" class="nav-link active">攻略</a>
+        <a href="stats.html" class="nav-link">统计</a>
+        <a href="admin.html" class="nav-link">管理</a>
+        <a href="about.html" class="nav-link">关于</a>
+        <a href="contact.html" class="nav-link">联系</a>
+      </nav>
+      <div class="header-search">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+        <input type="text" placeholder="搜索攻略..." id="headerSearchInput">
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  
+  <div class="overlay" id="overlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-search">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+      <input type="text" placeholder="搜索攻略..." id="mobileSearchInput">
+    </div>
+    <nav>
+      <a href="index.html" class="nav-link">首页</a>
+      <a href="destinations.html" class="nav-link">景点</a>
+      <a href="guides.html" class="nav-link active">攻略</a>
+      <a href="stats.html" class="nav-link">统计</a>
+        <a href="admin.html" class="nav-link">管理</a>
+        <a href="about.html" class="nav-link">关于</a>
+      <a href="contact.html" class="nav-link">联系</a>
+    </nav>
+  </div>
+  
+  <main>
+    <div class="breadcrumb">
+      <div class="container">
+        <div class="breadcrumb-list">
+          <a href="index.html">首页</a>
+          <span class="breadcrumb-separator">/</span>
+          <a href="guides.html">攻略</a>
+          <span class="breadcrumb-separator">/</span>
+          <span class="breadcrumb-current" id="breadcrumbTitle">攻略详情</span>
+        </div>
+      </div>
+    </div>
+    
+    <article class="guide-detail" id="guideDetail"></article>
+    
+    <section class="section related-section">
+      <div class="container">
+        <h2 class="section-title">相关攻略</h2>
+        <p class="section-subtitle">您可能还喜欢</p>
+        <div class="guides-grid" id="relatedGuides"></div>
+      </div>
+    </section>
+  </main>
+  
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">&#9992;</div>
+            <span class="logo-text">云游<span>天下</span></span>
+          </a>
+          <p class="footer-desc">云游天下致力于为旅行爱好者提供最全面的景点信息、最实用的旅行攻略和最贴心的旅行服务。</p>
+        </div>
+        <div class="footer-links">
+          <h4 class="footer-title">快速链接</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="destinations.html">景点大全</a></li>
+            <li><a href="guides.html">旅游攻略</a></li>
+            <li><a href="about.html">关于我们</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p> 云游天下. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+  
+  <button class="back-to-top" id="backToTop" aria-label="回到顶部">&#9650;</button>
+  
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/search.js"></script>
+  <script>
+    var currentGuide = null;
+    var allGuides = [];
+
+    document.addEventListener('DOMContentLoaded', function() {
+      var id = getUrlParam('id');
+      if (!id) {
+        window.location.href = 'guides.html';
+        return;
+      }
+
+      API.guides.detail(id).then(function(res) {
+        if (!res.success || !res.data) {
+          window.location.href = 'guides.html';
+          return;
+        }
+        currentGuide = res.data;
+        renderGuideDetail(currentGuide);
+
+        // 加载所有攻略用于"相关攻略"
+        return API.guides.list(1, 50);
+      }).then(function(res) {
+        if (res && res.success) {
+          allGuides = res.data || [];
+          renderRelatedGuides(id);
+        }
+      });
+    });
+
+    function renderGuideDetail(guide) {
+      document.title = guide.title + ' - 云游天下';
+      document.getElementById('breadcrumbTitle').textContent = guide.title;
+
+      var coverImage = guide.image || 'images/guides/default.jpg';
+      var authorAvatar = guide.authorAvatar || 'images/avatars/default.jpg';
+      var dateStr = guide.date || '';
+      var tagsHtml = (guide.tags || []).map(function(tag) {
+        return '<span class="badge badge-accent">' + escapeHtml(tag) + '</span>';
+      }).join('');
+
+      var html =
+        '<div class="guide-header" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url(\'' + coverImage + '\');">' +
+          '<div class="container">' +
+            '<div class="guide-header-content">' +
+              '<div class="guide-tags">' + tagsHtml + '</div>' +
+              '<h1 class="guide-title">' + escapeHtml(guide.title) + '</h1>' +
+              '<div class="guide-meta">' +
+                '<div class="guide-author">' +
+                  '<img src="' + authorAvatar + '" alt="' + escapeHtml(guide.author || '') + '">' +
+                  '<span>' + escapeHtml(guide.author || '匿名') + '</span>' +
+                '</div>' +
+                '<span class="guide-date">' + dateStr + '</span>' +
+                '<span class="guide-views">' +
+                  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>' +
+                  ' ' + formatNumber(guide.views || 0) + ' 阅读' +
+                '</span>' +
+                '<span class="guide-likes">' +
+                  '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>' +
+                  ' ' + formatNumber(guide.likes || 0) + ' 点赞' +
+                '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="container">' +
+          '<div class="guide-detail-layout">' +
+            '<div class="guide-content">' +
+              '<div class="guide-excerpt-box"><p>' + escapeHtml(guide.excerpt || '') + '</p></div>' +
+              '<div class="guide-body">' + (guide.content || '') + '</div>' +
+
+              '<div class="guide-actions">' +
+                '<button class="btn btn-primary" id="likeBtn" onclick="toggleLike()">' +
+                  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>' +
+                  '<span id="likeBtnText">点赞</span>' +
+                '</button>' +
+                '<button class="btn btn-outline" onclick="shareGuide()">' +
+                  '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>' +
+                  '分享' +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+
+            '<aside class="guide-sidebar">' +
+              '<div class="sidebar-card author-card">' +
+                '<img src="' + authorAvatar + '" alt="' + escapeHtml(guide.author || '') + '">' +
+                '<h3>' + escapeHtml(guide.author || '匿名') + '</h3>' +
+                '<p>资深旅行达人</p>' +
+                '<button class="btn btn-primary btn-sm">关注作者</button>' +
+              '</div>' +
+
+              '<div class="sidebar-card toc-card">' +
+                '<h3>目录</h3>' +
+                '<div class="toc-list" id="tocList"></div>' +
+              '</div>' +
+            '</aside>' +
+          '</div>' +
+        '</div>';
+
+      document.getElementById('guideDetail').innerHTML = html;
+      generateToc();
+    }
+
+    function generateToc() {
+      var tocList = document.getElementById('tocList');
+      var headings = document.querySelectorAll('.guide-body h2, .guide-body h3');
+      if (!tocList || headings.length === 0) return;
+
+      tocList.innerHTML = Array.from(headings).map(function(h, i) {
+        h.id = 'toc-' + i;
+        var cls = h.tagName === 'H3' ? ' toc-sub' : '';
+        return '<a href="#toc-' + i + '" class="toc-link' + cls + '">' + h.textContent + '</a>';
+      }).join('');
+
+      tocList.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          var target = document.querySelector(this.getAttribute('href'));
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    }
+
+    function toggleLike() {
+      if (!currentGuide) return;
+      var btn = document.getElementById('likeBtn');
+      var text = document.getElementById('likeBtnText');
+      var isLiked = btn.classList.contains('liked');
+
+      if (isLiked) {
+        btn.classList.remove('liked');
+        btn.style.background = '';
+        text.textContent = '点赞';
+      } else {
+        btn.classList.add('liked');
+        text.textContent = '已点赞';
+        // 调用后端点赞接口
+        API.guides.like(currentGuide.id);
+      }
+    }
+
+    function shareGuide() {
+      if (navigator.share) {
+        navigator.share({ title: document.title, url: window.location.href });
+      } else {
+        alert('链接已复制：' + window.location.href);
+      }
+    }
+
+    function renderRelatedGuides(currentId) {
+      var container = document.getElementById('relatedGuides');
+      if (!allGuides.length) return;
+
+      // 按标签匹配度找相关攻略
+      var currentTags = currentGuide.tags || [];
+      var related = allGuides.filter(function(g) {
+        return g.id != currentId;
+      }).map(function(g) {
+        var gTags = g.tags || [];
+        var common = gTags.filter(function(t) { return currentTags.indexOf(t) !== -1; }).length;
+        return { guide: g, score: common };
+      }).filter(function(item) {
+        return item.score > 0;
+      }).sort(function(a, b) {
+        return b.score - a.score;
+      }).slice(0, 3).map(function(item) { return item.guide; });
+
+      // 如果不够3篇，随机补
+      if (related.length < 3) {
+        var others = allGuides.filter(function(g) {
+          return g.id != currentId && related.every(function(r) { return r.id != g.id; });
+        });
+        related = related.concat(others.slice(0, 3 - related.length));
+      }
+
+      if (related.length === 0) {
+        document.querySelector('.related-section').style.display = 'none';
+        return;
+      }
+
+      container.innerHTML = related.map(function(guide) {
+        var img = guide.image || 'images/guides/default.jpg';
+        var avatar = guide.authorAvatar || 'images/avatars/default.jpg';
+        return '<div class="guide-card" onclick="window.location.href=\'guide-detail.html?id=' + guide.id + '\'">' +
+          '<div class="guide-card-image">' +
+            '<img src="' + img + '" alt="' + escapeHtml(guide.title) + '" loading="lazy">' +
+          '</div>' +
+          '<div class="guide-card-body">' +
+            '<div class="guide-card-tags">' +
+              (guide.tags || []).slice(0, 2).map(function(tag) {
+                return '<span class="badge badge-primary">' + escapeHtml(tag) + '</span>';
+              }).join('') +
+            '</div>' +
+            '<h3 class="guide-card-title">' + escapeHtml(guide.title) + '</h3>' +
+            '<p class="guide-card-excerpt">' + escapeHtml(guide.excerpt || '') + '</p>' +
+            '<div class="guide-card-footer">' +
+              '<div class="guide-card-author">' +
+                '<img src="' + avatar + '" alt="' + escapeHtml(guide.author || '') + '">' +
+                '<span>' + escapeHtml(guide.author || '匿名') + '</span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function getUrlParam(name) {
+      var params = new URLSearchParams(window.location.search);
+      return params.get(name) || '';
+    }
+
+    function formatNumber(num) {
+      if (num >= 10000) return (num / 10000).toFixed(1) + '万';
+      if (num >= 1000) return (num / 1000).toFixed(1) + 'k';
+      return num.toString();
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      var div = document.createElement('div');
+      div.appendChild(document.createTextNode(str));
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>

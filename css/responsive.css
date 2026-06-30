@@ -1,0 +1,242 @@
+/* ==================== 响应式适配 ==================== */
+
+/* 平板横屏及以下 */
+@media (max-width: 1024px) {
+  .grid-cols-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-grid > .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+/* 平板竖屏 */
+@media (max-width: 880px) {
+  .destinations-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .guides-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* 手机横屏/小平板 */
+@media (max-width: 768px) {
+  :root {
+    --container-padding: 1rem;
+    --space-16: 3rem;
+    --space-12: 2rem;
+  }
+
+  .section-title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .section-subtitle {
+    font-size: var(--font-size-base);
+  }
+
+  .grid-cols-3,
+  .grid-cols-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-cols-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-menu {
+    display: none;
+  }
+
+  .header-search {
+    display: none;
+  }
+
+  /* 隐藏桌面端用户区域，移动端菜单中有 */
+  .nav-user {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: var(--space-4);
+    text-align: center;
+  }
+
+  /* 首页Hero */
+  .hero-title {
+    font-size: var(--font-size-3xl);
+  }
+
+  .hero-subtitle {
+    font-size: var(--font-size-base);
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* CTA订阅表单适配 */
+  .cta-form {
+    min-width: auto;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .cta-form input {
+    min-width: auto;
+    width: 100%;
+  }
+
+  /* 景点列表 */
+  .destinations-filter {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-tags {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .destinations-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* 景点详情 */
+  .destination-header-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .destination-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .destination-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* 攻略 */
+  .guides-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  /* 关于 */
+  .about-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* 联系 */
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* 轮播 */
+  .carousel-slide {
+    height: 50vh;
+  }
+
+  .carousel-caption {
+    padding: var(--space-4);
+  }
+
+  .carousel-caption h2 {
+    font-size: var(--font-size-xl);
+  }
+
+  .carousel-caption p {
+    font-size: var(--font-size-sm);
+  }
+
+  /* 认证页面 */
+  .auth-card {
+    padding: var(--space-6);
+  }
+
+  /* 分页 */
+  .page-info {
+    width: 100%;
+    text-align: center;
+    margin-left: 0;
+  }
+}
+
+/* 小手机 */
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .about-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--font-size-sm);
+  }
+
+  /* 分页在小屏上更紧凑 */
+  .pagination {
+    gap: 0.25rem;
+  }
+
+  .page-btn {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 0.5rem;
+    font-size: var(--font-size-xs);
+  }
+}
+
+/* 打印 */
+@media print {
+  .header,
+  .footer,
+  .back-to-top,
+  .carousel-controls,
+  .mobile-menu-btn {
+    display: none !important;
+  }
+
+  body {
+    color: black;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+}

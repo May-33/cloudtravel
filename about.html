@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于我们 - 云游天下</title>
+  <meta name="description" content="了解云游天下，探索世界之美">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="page-loader" id="pageLoader"></div>
+  
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">&#9992;</div>
+        <span class="logo-text">云游<span>天下</span></span>
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">首页</a>
+        <a href="destinations.html" class="nav-link">景点</a>
+        <a href="guides.html" class="nav-link">攻略</a>
+        <a href="about.html" class="nav-link active">关于</a>
+        <a href="contact.html" class="nav-link">联系</a>
+      </nav>
+      <div class="header-search">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+        <input type="text" placeholder="搜索..." id="headerSearchInput">
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  
+  <div class="overlay" id="overlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-search">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+      <input type="text" placeholder="搜索..." id="mobileSearchInput">
+    </div>
+    <nav>
+      <a href="index.html" class="nav-link">首页</a>
+      <a href="destinations.html" class="nav-link">景点</a>
+      <a href="guides.html" class="nav-link">攻略</a>
+      <a href="about.html" class="nav-link active">关于</a>
+      <a href="contact.html" class="nav-link">联系</a>
+    </nav>
+  </div>
+  
+  <main>
+    <section class="page-hero" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('images/hero/photo-1469474968028-56623f02e42e.jpg');">
+      <div class="container">
+        <h1 class="page-hero-title">关于我们</h1>
+        <p class="page-hero-subtitle">用心连接每一位旅行者与这个世界</p>
+      </div>
+    </section>
+    
+    <section class="section">
+      <div class="container">
+        <div class="about-intro">
+          <div class="about-intro-text">
+            <h2>让旅行更简单</h2>
+            <p>云游天下成立于2020年，致力于为旅行爱好者提供最全面的景点信息、最实用的旅行攻略和最贴心的旅行服务。我们相信，旅行不仅是到达目的地，更是一种生活方式和探索精神。</p>
+            <p>从成立之初，我们就坚持"精选、真实、实用"的原则，每一份攻略都经过实地考察，每一个景点都经过严格筛选。我们的目标是让每一位旅行者都能轻松规划旅程，享受美好的出行体验。</p>
+            <p>如今，云游天下已覆盖全球50+国家、500+精选景点，累计服务超过100万用户。未来，我们将继续探索世界的每一个角落，为旅行者提供更优质的服务。</p>
+          </div>
+          <div class="about-intro-image">
+            <img src="images/hero/photo-1488646953014-85cb44e25828.jpg" alt="关于云游天下">
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="section stats-section">
+      <div class="container">
+        <div class="about-stats">
+          <div class="stat-card">
+            <span class="stat-number">500+</span>
+            <span class="stat-label">精选景点</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">1000+</span>
+            <span class="stat-label">原创攻略</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">50+</span>
+            <span class="stat-label">覆盖国家</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">100万+</span>
+            <span class="stat-label">用户信赖</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">我们的团队</h2>
+        <p class="section-subtitle">一群热爱旅行的人，用心分享世界的美好</p>
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="team-avatar">
+              <img src="images/avatars/photo-1560250097-0b93528c311a.jpg" alt="张明">
+            </div>
+            <h3>张明</h3>
+            <p class="team-role">创始人 & CEO</p>
+            <p class="team-bio">10年旅行行业经验，足迹遍布60+国家。致力于用科技改变旅行体验。</p>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar">
+              <img src="images/avatars/photo-1573496359142-b8d87734a5a2.jpg" alt="李婷">
+            </div>
+            <h3>李婷</h3>
+            <p class="team-role">内容总监</p>
+            <p class="team-bio">资深旅行作家，曾出版多本旅行畅销书。负责内容质量把控。</p>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar">
+              <img src="images/avatars/photo-1472099645785-5658abf4ff4e.jpg" alt="王强">
+            </div>
+            <h3>王强</h3>
+            <p class="team-role">技术总监</p>
+            <p class="team-bio">前大厂工程师，热爱开源。用技术让旅行信息触手可及。</p>
+          </div>
+          <div class="team-card">
+            <div class="team-avatar">
+              <img src="images/avatars/photo-1580489944761-15a19d654956.jpg" alt="陈雪">
+            </div>
+            <h3>陈雪</h3>
+            <p class="team-role">运营总监</p>
+            <p class="team-bio">社交媒体运营专家，擅长连接用户与优质内容。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="section values-section">
+      <div class="container">
+        <h2 class="section-title">我们的价值观</h2>
+        <p class="section-subtitle">坚持做正确的事，为用户创造真正的价值</p>
+        <div class="values-grid">
+          <div class="value-card">
+            <div class="value-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+            <h3>真实体验</h3>
+            <p>所有攻略均来自实地体验，拒绝云旅行。我们只分享真实、可靠的旅行信息。</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            </div>
+            <h3>极致精选</h3>
+            <p>宁缺毋滥，每个推荐都经过严格筛选。我们相信质量远比数量重要。</p>
+          </div>
+          <div class="value-card">
+            <div class="value-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            </div>
+            <h3>用户至上</h3>
+            <p>用户的需求是我们前进的动力。持续倾听反馈，不断优化产品体验。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">&#9992;</div>
+            <span class="logo-text">云游<span>天下</span></span>
+          </a>
+          <p class="footer-desc">云游天下致力于为旅行爱好者提供最全面的景点信息、最实用的旅行攻略和最贴心的旅行服务。</p>
+        </div>
+        <div class="footer-links">
+          <h4 class="footer-title">快速链接</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="destinations.html">景点大全</a></li>
+            <li><a href="guides.html">旅游攻略</a></li>
+            <li><a href="about.html">关于我们</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4 class="footer-title">联系我们</h4>
+          <ul>
+            <li class="footer-contact-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>北京市朝阳区建国路88号</li>
+            <li class="footer-contact-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>400-888-9999</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p> 云游天下. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+  
+  <button class="back-to-top" id="backToTop" aria-label="回到顶部">&#9650;</button>
+  
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>

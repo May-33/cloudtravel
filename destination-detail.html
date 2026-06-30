@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>景点详情 - 云游天下</title>
+  <meta name="description" content="景点详细介绍、实用信息、游客评价">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/destinations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="page-loader" id="pageLoader"></div>
+  
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">&#9992;</div>
+        <span class="logo-text">云游<span>天下</span></span>
+      </a>
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">首页</a>
+        <a href="destinations.html" class="nav-link active">景点</a>
+        <a href="guides.html" class="nav-link">攻略</a>
+        <a href="stats.html" class="nav-link">统计</a>
+        <a href="admin.html" class="nav-link">管理</a>
+        <a href="about.html" class="nav-link">关于</a>
+        <a href="contact.html" class="nav-link">联系</a>
+      </nav>
+      <div class="header-search">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+        <input type="text" placeholder="搜索景点..." id="headerSearchInput">
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  
+  <div class="overlay" id="overlay"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-search">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+      <input type="text" placeholder="搜索景点..." id="mobileSearchInput">
+    </div>
+    <nav>
+      <a href="index.html" class="nav-link">首页</a>
+      <a href="destinations.html" class="nav-link active">景点</a>
+      <a href="guides.html" class="nav-link">攻略</a>
+      <a href="stats.html" class="nav-link">统计</a>
+        <a href="admin.html" class="nav-link">管理</a>
+        <a href="about.html" class="nav-link">关于</a>
+      <a href="contact.html" class="nav-link">联系</a>
+    </nav>
+  </div>
+  
+  <main>
+    <!-- 面包屑 -->
+    <div class="breadcrumb">
+      <div class="container">
+        <div class="breadcrumb-list">
+          <a href="index.html">首页</a>
+          <span class="breadcrumb-separator">/</span>
+          <a href="destinations.html">景点</a>
+          <span class="breadcrumb-separator">/</span>
+          <span class="breadcrumb-current" id="breadcrumbName">景点详情</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 景点详情 -->
+    <section class="destination-detail" id="destinationDetail">
+      <!-- JS动态渲染 -->
+    </section>
+    
+    <!-- 相关景点 -->
+    <section class="section related-section">
+      <div class="container">
+        <h2 class="section-title">相关推荐</h2>
+        <p class="section-subtitle">您可能还感兴趣的其他景点</p>
+        <div class="destinations-grid" id="relatedDestinations"></div>
+      </div>
+    </section>
+  </main>
+  
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">&#9992;</div>
+            <span class="logo-text">云游<span>天下</span></span>
+          </a>
+          <p class="footer-desc">云游天下致力于为旅行爱好者提供最全面的景点信息、最实用的旅行攻略和最贴心的旅行服务。</p>
+        </div>
+        <div class="footer-links">
+          <h4 class="footer-title">快速链接</h4>
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="destinations.html">景点大全</a></li>
+            <li><a href="guides.html">旅游攻略</a></li>
+            <li><a href="about.html">关于我们</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4 class="footer-title">联系我们</h4>
+          <ul>
+            <li class="footer-contact-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>北京市朝阳区建国路88号</li>
+            <li class="footer-contact-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>400-888-9999</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p> 云游天下. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+  
+  <button class="back-to-top" id="backToTop" aria-label="回到顶部">&#9650;</button>
+  
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/destinations-data.js"></script>
+  <script src="js/guides-data.js"></script>
+  <script>
+    var currentDestId = null;
+    var isFavorited = false;
+
+    document.addEventListener('DOMContentLoaded', function() {
+      var id = getUrlParam('id');
+      if (!id) { window.location.href = 'destinations.html'; return; }
+      currentDestId = parseInt(id);
+
+      // 从后端API获取景点详情
+      API.destinations.detail(currentDestId).then(function(res) {
+        if (!res.success) {
+          document.getElementById('destinationDetail').innerHTML = '<p style="text-align:center;padding:4rem;">景点不存在或数据加载失败</p>';
+          return;
+        }
+        var dest = res.data;
+        // 适配前端字段名
+        dest.desc = dest.description;
+        dest.openTime = dest.open_time;
+        dest.bestTime = dest.best_time;
+        dest.reviews = dest.reviews_count;
+        renderDestinationDetail(dest);
+        renderReviews();
+        checkFavorite();
+        renderRelatedDestinations();
+      });
+    });
+
+    function renderDestinationDetail(dest) {
+      document.title = dest.name + ' - 云游天下';
+      document.getElementById('breadcrumbName').textContent = dest.name;
+
+      var container = document.getElementById('destinationDetail');
+      container.innerHTML = `
+        <div class="destination-hero" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('${dest.image}');">
+          <div class="container">
+            <div class="destination-hero-content">
+              <span class="badge badge-accent">${dest.badge}</span>
+              <h1 class="destination-hero-title">${dest.name}</h1>
+              <div class="destination-hero-meta">
+                <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg>${dest.location}</span>
+                <span><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>${dest.rating} (${formatNumber(dest.reviews)}条评价)</span>
+              </div>
+              <!-- 收藏按钮 -->
+              <button class="btn btn-outline fav-btn" id="favBtn" onclick="toggleFavorite()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+                收藏
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="container">
+          <div class="destination-content-grid">
+            <div class="destination-main">
+              <div class="destination-gallery">
+                <div class="gallery-main"><img src="${dest.gallery[0]}" alt="${dest.name}" id="galleryMainImage"></div>
+                <div class="gallery-thumbs">
+                  ${dest.gallery.map((img, i) => '<img src="' + img + '" alt="' + dest.name + '" class="' + (i === 0 ? 'active' : '') + '" onclick="changeGalleryImage(\'' + img + '\', this)">').join('')}
+                </div>
+              </div>
+              <div class="destination-info-block"><h2>景点介绍</h2><p>${dest.desc}</p></div>
+              <div class="destination-info-block"><h2>亮点推荐</h2>
+                <ul class="highlights-list">${dest.highlights.map(h => '<li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg><span>' + h + '</span></li>').join('')}</ul>
+              </div>
+              <div class="destination-info-block"><h2>旅行贴士</h2>
+                <div class="tips-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg><p>${dest.tips}</p></div>
+              </div>
+              <!-- 评论区域 -->
+              <div class="destination-info-block" id="reviewsSection">
+                <h2>用户评论</h2>
+                <div id="reviewsList"></div>
+                <div id="reviewForm" style="margin-top:1rem;padding:1rem;background:#f8f9fa;border-radius:8px;">
+                  <h4>发表评论</h4>
+                  <div style="margin:0.5rem 0;display:flex;gap:0.5rem;align-items:center;">
+                    <label>评分：</label>
+                    <select id="reviewRating" style="padding:4px 8px;border:1px solid #ddd;border-radius:4px;">
+                      <option value="5">5星 - 非常好</option><option value="4">4星 - 好</option>
+                      <option value="3">3星 - 一般</option><option value="2">2星 - 较差</option><option value="1">1星 - 差</option>
+                    </select>
+                  </div>
+                  <textarea id="reviewContent" rows="3" placeholder="分享你的旅行体验..." style="width:100%;padding:8px;border:1px solid #ddd;border-radius:4px;"></textarea>
+                  <button class="btn btn-primary btn-sm" style="margin-top:0.5rem;" onclick="submitReview()">发表评论</button>
+                  <p id="reviewMsg" style="font-size:12px;color:#dc3545;margin-top:0.5rem;"></p>
+                </div>
+              </div>
+            </div>
+            <aside class="destination-sidebar">
+              <div class="sidebar-card"><h3>实用信息</h3>
+                <div class="info-item"><span class="info-label">开放时间</span><span class="info-value">${dest.openTime}</span></div>
+                <div class="info-item"><span class="info-label">最佳季节</span><span class="info-value">${dest.bestTime}</span></div>
+                <div class="info-item"><span class="info-label">建议时长</span><span class="info-value">${dest.duration}</span></div>
+                <div class="info-item"><span class="info-label">地址</span><span class="info-value">${dest.address}</span></div>
+                <div class="info-item"><span class="info-label">门票价格</span><span class="info-value price">${dest.price > 0 ? '¥' + dest.price + ' 起' : '免费'}</span></div>
+              </div>
+              <div class="sidebar-card"><h3>相关攻略</h3><div class="related-guides" id="relatedGuides"></div></div>
+            </aside>
+          </div>
+        </div>
+      `;
+      renderRelatedGuides(dest);
+    }
+
+    // ==================== 评论功能 ====================
+    function renderReviews() {
+      API.reviews.list(currentDestId).then(function(res) {
+        var listEl = document.getElementById('reviewsList');
+        if (!listEl) return;
+        if (!res.success || !res.data || res.data.length === 0) {
+          listEl.innerHTML = '<p style="color:#666;">暂无评论，快来发表第一条吧！</p>';
+          return;
+        }
+        listEl.innerHTML = res.data.map(function(r) {
+          var stars = '';
+          for (var i = 0; i < r.rating; i++) stars += '<svg width="12" height="12" viewBox="0 0 24 24" fill="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>';
+          return '<div style="padding:1rem;border-bottom:1px solid #eee;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+            '<strong>' + r.username + '</strong>' +
+            '<span>' + stars + '</span></div>' +
+            '<p style="margin:0.5rem 0;">' + r.content + '</p>' +
+            '<small style="color:#999;">' + r.created_at + '</small>' +
+            '</div>';
+        }).join('');
+      });
+    }
+
+    function submitReview() {
+      var user = Auth.getCurrentUser();
+      if (!user) {
+        document.getElementById('reviewMsg').textContent = '请先登录后再发表评论';
+        return;
+      }
+      var content = document.getElementById('reviewContent').value.trim();
+      var rating = document.getElementById('reviewRating').value;
+      if (!content) { document.getElementById('reviewMsg').textContent = '评论内容不能为空'; return; }
+      if (content.length < 5) { document.getElementById('reviewMsg').textContent = '评论至少5个字符'; return; }
+
+      API.reviews.create(currentDestId, content, parseInt(rating)).then(function(res) {
+        if (res.success) {
+          document.getElementById('reviewContent').value = '';
+          document.getElementById('reviewMsg').textContent = '';
+          document.getElementById('reviewMsg').style.color = '#28a745';
+          document.getElementById('reviewMsg').textContent = '评论发表成功！';
+          renderReviews();
+        } else {
+          document.getElementById('reviewMsg').style.color = '#dc3545';
+          document.getElementById('reviewMsg').textContent = res.message || '评论发表失败';
+        }
+      });
+    }
+
+    // ==================== 收藏功能 ====================
+    function checkFavorite() {
+      if (!Auth.isLoggedIn()) return;
+      API.favorites.check(currentDestId).then(function(res) {
+        if (res.success && res.is_favorited) {
+          isFavorited = true;
+          updateFavBtn();
+        }
+      });
+    }
+
+    function toggleFavorite() {
+      if (!Auth.isLoggedIn()) {
+        alert('请先登录后再收藏');
+        window.location.href = 'login.html';
+        return;
+      }
+      if (isFavorited) {
+        API.favorites.remove(currentDestId).then(function(res) {
+          if (res.success) { isFavorited = false; updateFavBtn(); }
+          else { alert(res.message); }
+        });
+      } else {
+        API.favorites.add(currentDestId).then(function(res) {
+          if (res.success) { isFavorited = true; updateFavBtn(); }
+          else { alert(res.message); }
+        });
+      }
+    }
+
+    function updateFavBtn() {
+      var btn = document.getElementById('favBtn');
+      if (!btn) return;
+      if (isFavorited) {
+        btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="#dc3545" stroke="#dc3545" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg> 已收藏';
+        btn.style.borderColor = '#dc3545';
+        btn.style.color = '#dc3545';
+      } else {
+        btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg> 收藏';
+        btn.style.borderColor = '';
+        btn.style.color = '';
+      }
+    }
+
+    function changeGalleryImage(src, thumb) {
+      document.getElementById('galleryMainImage').src = src;
+      document.querySelectorAll('.gallery-thumbs img').forEach(img => img.classList.remove('active'));
+      thumb.classList.add('active');
+    }
+
+    function renderRelatedGuides(dest) {
+      var container = document.getElementById('relatedGuides');
+      if (!container) return;
+      API.guides.list(1, 3).then(function(res) {
+        if (!res.success || !res.data || res.data.length === 0) {
+          container.innerHTML = '<p class="no-guides">暂无相关攻略</p>';
+          return;
+        }
+        container.innerHTML = res.data.map(function(guide) {
+          return '<a href="guide-detail.html?id=' + guide.id + '" class="related-guide-item">' +
+            '<img src="' + guide.image + '" alt="' + guide.title + '">' +
+            '<div class="related-guide-info"><h4>' + guide.title.substring(0, 15) + '</h4><span>' + guide.author + '</span></div></a>';
+        }).join('');
+      });
+    }
+
+    function renderRelatedDestinations() {
+      API.destinations.list(1, 3, 'all', '').then(function(res) {
+        if (!res.success) return;
+        var container = document.getElementById('relatedDestinations');
+        if (!container) return;
+        container.innerHTML = res.data.map(function(dest) {
+          return '<div class="destination-card" onclick="window.location.href=\'destination-detail.html?id=' + dest.id + '\'">' +
+            '<div class="destination-card-image"><img src="' + dest.image + '" alt="' + dest.name + '" loading="lazy">' +
+            '<span class="badge badge-primary destination-card-badge">' + dest.badge + '</span></div>' +
+            '<div class="destination-card-body"><div class="destination-card-meta">' + dest.location + '</div>' +
+            '<h3 class="destination-card-title">' + dest.name + '</h3>' +
+            '<p class="destination-card-desc">' + dest.desc + '</p></div></div>';
+        }).join('');
+      });
+    }
+  </script>
+</body>
+</html>

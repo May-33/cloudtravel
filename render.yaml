@@ -1,0 +1,25 @@
+# Render 部署配置
+# 在 Render 控制台选择 "Blueprint" 并连接此仓库即可自动部署
+# 或手动创建 Web Service，参考下方配置
+
+services:
+  - type: web
+    name: cloudtravel
+    env: python
+    plan: free
+    region: oregon  # 可选：ohio, oregon, singapore 等
+    rootDir: backend
+    buildCommand: |
+      pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13
+      - key: SECRET_KEY
+        generateValue: true
+
+  # 免费 PostgreSQL 数据库（可选，不配置则使用 SQLite）
+  # - type: postgresdb
+  #   name: cloudtravel-db
+  #   plan: free
+  #   region: oregon
